@@ -1,25 +1,7 @@
 // productos-data.js
 const productos = [
   
- // --- Vedetinas ---
-  {
-    id: "vedetinas-m-encaje",
-    sku: "Vedetinas de Encaje talle M",
-    cat: "bombachas",
-    subcat: "vedetina",
-    name: "Vedetinas M de Encaje",
-    img: ["images/vedetinamencaje1.jpeg", "images/vedetinasmencaje2.jpeg"],
-    desc: "Vedetinas Talle M de Algodon con aleta de puntilla",
-    tipo: "multi",
-    talle: "M",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
-      { c: "T.M · Roja", s: 1 },    ]
-  },
+// --- Vedetinas ---
   {
     id: "vedetinas-xl",
     sku: "Vedetinas XL",
@@ -40,10 +22,10 @@ const productos = [
   },
   {
     id: "vedetinas-xxl",
-    sku: "Vedetinas XXL",
+    sku: "Vedetinas XXL Con Puntilla",
     cat: "bombachas",
     subcat: "vedetina",
-    name: "Vedetinas XXL",
+    name: "Vedetinas XXL Con Puntilla",
     img: ["images/vedetinasxxl1.jpeg", "images/vedetinasxxl2.jpeg", "images/vedetinasxxl3.jpeg"],
     tipo: "multi",
     talle: "XXL",
@@ -52,20 +34,20 @@ const productos = [
       { qty: 2, px: 8000 }
     ],
     colores: [
-      { c: "T.XXL · Crema", s: 1 },
-      { c: "T.XXL · Beige", s: 2 },
-      { c: "T.XXL · Roja", s: 1 },
-      { c: "T.XXL · Negra", s: 2 },
-      { c: "T.XXL · Gris", s: 2 },
-      { c: "T.XXL · Blanca", s: 2 }
+      { c: "T.XXL · Negra", s: 3 },
+      { c: "T.XXL · Roja", s: 3 },
+      { c: "T.XXL · Gris", s: 5 },
+      { c: "T.XXL · Blanca", s: 3 },
+      { c: "T.XXL · Beige", s: 3 },
+      { c: "T.XXL · Crema", s: 1 }
     ]
   },
   {
     id: "culotte-xl",
-    sku: "Culotte XL",
+    sku: "Vedetina/Culotte XL",
     cat: "bombachas",
     subcat: "culotte",
-    name: "Culotte XL",
+    name: "Vedetina/Culotte XL",
     img: ["images/culottexl1.jpeg", "images/culottexl2.jpeg", "images/culottexl3.jpeg"],
     tipo: "multi",
     talle: "XL",
@@ -74,20 +56,17 @@ const productos = [
       { qty: 2, px: 8000 }
     ],
     colores: [
-      { c: "T.XL · Crema", s: 2 },
-      { c: "T.XL · Beige", s: 2 },
-      { c: "T.XL · Roja", s: 2 },
-      { c: "T.XL · Negra", s: 2 },
-      { c: "T.XL · Gris", s: 2 },
-      { c: "T.XL · Blanca", s: 2 }
+      { c: "T.XL · Crema", s: 1 },
+      { c: "T.XL · Roja", s: 1 },
+      { c: "T.XL · Gris", s: 2 }
     ]
   },
   {
     id: "universales-de-senora",
-    sku: "Universales de Señora",
+    sku: "Bombachas Universales",
     cat: "bombachas",
     subcat: "universal",
-    name: "Universales de Señora",
+    name: "Bombachas Universales",
     img: ["images/universales-de-senora1.jpeg", "images/universales-de-senora2.jpeg", "images/universales-de-senora3.jpeg"],
     tipo: "multi",
     talle: "Único",
@@ -96,24 +75,29 @@ const productos = [
       { qty: 2, px: 8000 }
     ],
     colores: [
+      { c: "T.Único · Blancas", s: 2 },
+      { c: "T.Único · Negras", s: 2 }
     ]
   },
   {
-    id: "culot-con-encaje",
-    sku: "Culot con encaje",
+    id: "bombachas-especiales",
+    sku: "Bombachas Especiales",
     cat: "bombachas",
-    subcat: "culotte",
-    name: "Culot con encaje",
-    img: ["images/culotencaje1.jpeg", "images/culotencaje2.jpeg", "images/culotencaje2.jpeg"],
+    subcat: "universal",
+    name: "Bombachas Especiales",
+    img: ["images/bombachas-especiales1.jpeg", "images/bombachas-especiales2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
-      { qty: 1, px: 4000 },
-      { qty: 2, px: 7500 },
-      { qty: 3, px: 10000 }
+      { qty: 1, px: 4500 },
+      { qty: 2, px: 8000 }
     ],
     colores: [
-      { c: "Beige", s: 2 }
+      { c: "T.Único · Rojo", s: 2 },
+      { c: "T.Único · Negras", s: 3 },
+      { c: "T.Único · Beige", s: 3 },
+      { c: "T.Único · Blanca", s: 2 },
+      { c: "T.Único · Gris", s: 2 }
     ]
   },
 
@@ -126,7 +110,7 @@ const productos = [
     name: "Less Doble Tira",
     img: ["images/dobletira1.jpeg", "images/dobletira2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único (ceden)",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
@@ -134,29 +118,10 @@ const productos = [
     ],
     colores: [
       { c: "Crema", s: 2 },
-      { c: "Blanca", s: 2 },
-      { c: "Roja", s: 1 },
+      { c: "Blanca", s: 5 },
       { c: "Negra", s: 1 },
-      { c: "Beige", s: 1 },
-      { c: "Gris", s: 1 }
-    ]
-  },
-  {
-    id: "less-regulable-clasicas-art30",
-    sku: "Less Regulable Clasicas",
-    cat: "bombachas",
-    subcat: "regulable",
-    name: "Less Regulable Clasicas",
-    img: ["images/regulableclasica1.jpeg", "images/regulableclasica2.jpeg"],
-    tipo: "multi",
-    talle: "Regular",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
       { c: "Roja", s: 1 },
+      { c: "Beige", s: 1 }
     ]
   },
   {
@@ -167,15 +132,14 @@ const productos = [
     name: "Less Regulables Anchas de Red",
     img: ["images/lessred1.jpeg", "images/lessred2.jpeg", "images/lessred3.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Negra", s: 3 },
-      { c: "Blanca", s: 2 }
+      { c: "Blanca", s: 1 }
     ]
   },
   {
@@ -186,46 +150,28 @@ const productos = [
     name: "Less Regulables Encaje",
     img: ["images/lessencaje4.jpeg", "images/lessencaje1.jpeg", "images/lessencaje2.jpeg", "images/lessencaje3.jpeg", "images/lessencaje4.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Negro", s: 1 },
-      { c: "Blanca", s: 5 }
-    ]
-  },
-  {
-    id: "less-jacinto-regulable-art238",
-    sku: "Less Jacinto Regulable",
-    cat: "bombachas",
-    subcat: "regulable",
-    name: "Less Jacinto Regulable",
-    img: ["images/lessjacinto1.jpeg", "images/lessjacinto2.jpeg"],
-    tipo: "multi",
-    talle: "Regular",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
-      { c: "Beige", s: 1 },
-      { c: "Rosa", s: 1 },
-      { c: "Negra", s: 1 }
+      { c: "Negra", s: 1 },
+      { c: "Blanca", s: 6 },
+      { c: "Beige", s: 2 },
+      { c: "Roja", s: 1 }
     ]
   },
   {
     id: "less-peonia-regulable-art253",
-    sku: "Less Peonía Regulable",
+    sku: "Less Peonia Regulable",
     cat: "bombachas",
     subcat: "regulable",
     name: "Less Peonía Regulable",
     img: ["images/lesspeonia1.jpeg", "images/lesspeonia2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
@@ -233,8 +179,63 @@ const productos = [
     ],
     colores: [
       { c: "Gris", s: 3 },
-      { c: "Rosa", s: 4 },
-      { c: "Violeta", s: 4 }
+      { c: "Violeta", s: 3 }
+    ]
+  },
+  {
+    id: "less-amapola-regulables",
+    sku: "Less Amapola Regulables",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Amapola Regulables",
+    img: ["images/lessamapola1.jpeg", "images/lessamapola2.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Negra", s: 1 },
+      { c: "Crema", s: 1 }
+    ]
+  },
+  {
+    id: "less-dalia-regulable",
+    sku: "Less Dalia Regulable",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Dalia Regulable",
+    img: ["images/lessdalia1.jpeg", "images/lessdalia2.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Beige", s: 1 }
+    ]
+  },
+  {
+    id: "less-zinnia-regulable",
+    sku: "Less Zinnia Regulable",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Zinnia Regulable",
+    img: ["images/lesszinnia1.jpeg", "images/lesszinnia2.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Rosa", s: 1 },
+      { c: "Lila", s: 3 },
+      { c: "Beige", s: 1 },
+      { c: "Blanca", s: 2 }
     ]
   },
   {
@@ -245,43 +246,25 @@ const productos = [
     name: "Less Margarita Regulable",
     img: ["images/regulablescoquette1.jpeg", "images/regulablescoquette2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Beige", s: 3 },
+      { c: "Beige", s: 1 },
+      { c: "Blanca", s: 1 }
     ]
   },
   {
     id: "less-regulables-argentina",
-    sku: "Less Regulables Argentina",
+    sku: "Less Argentina Elastico Ancho",
     cat: "bombachas",
     subcat: "regulable",
-    name: "Less Regulables Argentina",
+    name: "Less Argentina Elástico Ancho",
     img: ["images/argentina1.jpeg", "images/argentina2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
-      { c: "Blanca", s: 5 },
-      { c: "Celeste", s: 3 }
-    ]
-  },
-  {
-    id: "less-de-encaje-elastico-ancho",
-    sku: "Less de Encaje Elastico Ancho",
-    cat: "bombachas",
-    subcat: "less",
-    name: "Less de Encaje Elastico Ancho",
-    img: ["images/less-de-encaje-elastico-ancho1.jpeg", "images/less-de-encaje-elastico-ancho2.jpeg", "images/less-de-encaje-elastico-ancho3.jpeg"],
-    tipo: "multi",
     talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
@@ -289,132 +272,117 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "T.Único · Rojo", s: 1 },
+      { c: "Blanca", s: 3 }
     ]
   },
   {
-    id: "less-de-algodon-elastico-ancho",
-    sku: "Less de Algodon Elastico Ancho",
+    id: "regulables-camelia",
+    sku: "Regulables Camelia",
     cat: "bombachas",
-    subcat: "less",
-    name: "Less de Algodon Elastico Ancho",
-    img: ["images/less-de-algodon-elastico-ancho1.jpeg", "images/less-de-algodon-elastico-ancho2.jpeg", "images/less-de-algodon-elastico-ancho3.jpeg"],
+    subcat: "regulable",
+    name: "Regulables Camelia",
+    img: ["images/regulables-camelia1.jpeg", "images/regulables-camelia2.jpeg"],
     tipo: "multi",
     talle: "Único",
     precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "T.Único · Beige", s: 2 },
-      { c: "T.Único · Rojo", s: 1 },
-      { c: "T.Único · Blanco", s: 3 },
-      { c: "T.Único · Negro", s: 1 }
+      { c: "Blanca", s: 3 }
     ]
   },
   {
-    id: "less-tiras-brillosas",
-    sku: "Less Tiras Brillosas",
+    id: "less-de-algodon-con-puntilla-regulables",
+    sku: "Less de Algodon con Puntilla Regulables",
     cat: "bombachas",
-    subcat: "less",
-    name: "Less Tiras Brillosas",
-    img: ["images/less-tiras-brillosas1.jpeg", "images/less-tiras-brillosas2.jpeg", "images/less-tiras-brillosas3.jpeg"],
+    subcat: "regulable",
+    name: "Less de Algodón con Puntilla Regulables",
+    img: ["images/less-algodon-puntilla1.jpeg", "images/less-algodon-puntilla2.jpeg"],
     tipo: "multi",
     talle: "Único",
     precios: [
-      { qty: 1, px: 3500 }
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "T.Único · Rojo", s: 1 },
-      { c: "T.Único · Negro", s: 1 },
-      { c: "T.Único · Blanco", s: 1 },
-      { c: "T.Único · Beige", s: 1 }
+      { c: "Blanca", s: 3 }
     ]
   },
 
   // --- Colaless ---
   {
-    id: "colaless-algodon-m-y-l",
-    sku: "Colaless algodon M y L",
-    cat: "bombachas",
-    subcat: "colaless",
-    name: "Colaless algodon M y L",
-    img: ["images/less1.jpeg", "images/less2.jpeg"],
-    tipo: "multi",
-    talle: "M y L",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
-      { c: "T.M · Verde", s: 1 },
-      { c: "T.M · Beige", s: 1 },
-      { c: "T.M · Negra", s: 2 },
-      { c: "T.M · Crema", s: 1 },
-      { c: "T.M · Blanca", s: 1 },
-      { c: "T.L · Verde", s: 1 },
-    ]
-  },
-  {
     id: "colaless-algodon",
-    sku: "Colaless algodon",
+    sku: "Colaless Algodon y lycra",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless algodon",
+    name: "Colaless Algodón y Lycra",
     img: ["images/lessalgodon1.jpeg", "images/lessalgodon2.jpeg", "images/lessalgodon3.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Blanca", s: 4 },
-      { c: "Gris", s: 3 },
-      { c: "Negra", s: 1 }
+      { c: "Blanca", s: 2 }
     ]
   },
   {
-    id: "colaless-jacinto-art246",
-    sku: "Colaless Jacinto",
+    id: "colaless-algodon-estampadas",
+    sku: "Colaless de Algodon Estampadas",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless Jacinto",
-    img: ["images/colalessjacinto1.jpeg", "images/colalessjacinto2.jpeg"],
+    name: "Colaless de Algodón Estampadas",
+    img: ["images/colaless-estampadas1.jpeg", "images/colaless-estampadas2.jpeg"], // Ajustar nombres de fotos
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Negra", s: 1 },
-      { c: "Beige", s: 1 },
-      { c: "Rosa", s: 1 }
+      { c: "Blanco", s: 1 }
+    ]
+  },
+  {
+    id: "colaless-corte-v-algodon",
+    sku: "Colaless Corte V Algodon",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Corte V Algodón",
+    img: ["images/colaless-corte-v1.jpeg", "images/colaless-corte-v2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 4000 },
+      { qty: 2, px: 7500 },
+      { qty: 3, px: 10000 }
+    ],
+    colores: [
+      { c: "Roja", s: 2 }
     ]
   },
   {
     id: "colaless-peonia-art242",
-    sku: "Colaless Peonía",
+    sku: "Colaless Peonia",
     cat: "bombachas",
     subcat: "colaless",
     name: "Colaless Peonía",
     img: ["images/colalesspeonia1.jpeg", "images/colalesspeonia2.jpeg"],
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Gris", s: 4 },
-      { c: "Rosa", s: 4 },
-      { c: "Violeta", s: 4 }
+      { c: "Gris", s: 2 },
+      { c: "Rosa", s: 3 },
+      { c: "Violeta", s: 2 }
     ]
   },
   {
@@ -432,11 +400,31 @@ const productos = [
       { qty: 3, px: 10000 }
     ],
     colores: [
-      { c: "Negra", s: 4 },
-      { c: "Crema", s: 4 },
-      { c: "Blanca", s: 3 },
-      { c: "Beige", s: 3 },
-      { c: "Gris", s: 3 }
+      { c: "Crema", s: 3 },
+      { c: "Blanca", s: 2 },
+      { c: "Beige", s: 1 }
+    ]
+  },
+  {
+    id: "colaless-xl-estampadas",
+    sku: "Colaless XL Estampadas",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless XL Estampadas",
+    img: ["images/lessxl-estampadas1.jpeg", "images/lessxl-estampadas2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "XL",
+    precios: [
+      { qty: 1, px: 4000 },
+      { qty: 2, px: 7500 },
+      { qty: 3, px: 10000 }
+    ],
+    colores: [
+      { c: "Negra", s: 7 },
+      { c: "Gris", s: 2 },
+      { c: "Crema", s: 5 },
+      { c: "Blanca", s: 5 },
+      { c: "Roja", s: 3 }
     ]
   },
   {
@@ -444,7 +432,7 @@ const productos = [
     sku: "Colaless XXL",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless XXL Algodon",
+    name: "Colaless XXL Algodón",
     img: ["images/lessxxl1.jpeg", "images/lessxxl2.jpeg"],
     tipo: "multi",
     talle: "XXL",
@@ -455,19 +443,19 @@ const productos = [
     ],
     colores: [
       { c: "Blanca", s: 8 },
-      { c: "Beige", s: 11 },
+      { c: "Beige", s: 10 },
       { c: "Crema", s: 5 },
-      { c: "Rojo", s: 6 },
-      { c: "Gris", s: 5 },
-      { c: "Negra", s: 5 }
+      { c: "Rojo", s: 5 },
+      { c: "Gris", s: 3 },
+      { c: "Negro", s: 3 }
     ]
   },
   {
     id: "colaless-xxl-con-encaje",
-    sku: "Colaless XXL con encaje",
+    sku: "Colaless XXL con Encaje",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless XXL con encaje",
+    name: "Colaless XXL con Encaje",
     img: ["images/lessxxlencaje3.jpeg", "images/lessxxlencaje4.jpeg", "images/lessxxlencaje5.jpeg"],
     desc: "Colaless XXL con encaje.",
     tipo: "multi",
@@ -479,50 +467,46 @@ const productos = [
     ],
     colores: [
       { c: "Roja", s: 1 },
-      { c: "Beige", s: 1 },
       { c: "Blanca", s: 2 },
-      { c: "Crema", s: 2 },
+      { c: "Crema", s: 2 }
     ]
   },
   {
     id: "colalessconpuntilla",
-    sku: "Colaless de Puntilla y Algodon",
+    sku: "Colaless de Algodon con Puntilla en Frente",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless De Puntilla y Algodon",
+    name: "Colaless de Algodón con Puntilla en Frente",
     img: ["images/lesspuntilla4.jpeg", "images/lesspuntilla1.jpeg", "images/lesspuntilla3.jpeg", "images/lesspuntilla2.jpeg"],
-    desc: "Frente de encaje, trasero de algodon. Talle 36-44",
+    desc: "Frente de encaje, trasero de algodón. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Blanca", s: 3 },
-      { c: "Gris", s: 3 }
+      { c: "Gris", s: 1 },
+      { c: "Blanca", s: 1 }
     ]
   },
   {
-    id: "lessfrufru",
-    sku: "Colaless Fru Fru",
+    id: "colaless-cala",
+    sku: "Colaless Cala",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Colaless Fru Fru",
-    img: ["images/frufruestampada1.jpeg", "images/frufruestampada2.jpeg", "images/frufruestampada3.jpeg"],
-    desc: "Tela sintética y brillosa. Talle 34-42",
+    name: "Colaless Cala",
+    img: ["images/colaless-cala1.jpeg", "images/colaless-cala2.jpeg"], // Ajustar nombres de fotos
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Corazon Negro", s: 1 },
-      { c: "Negra con Flor", s: 1 },
-      { c: "Blanca con flor", s: 1 }
+      { c: "Blanca", s: 1 }
     ]
   },
   {
@@ -534,7 +518,7 @@ const productos = [
     img: ["images/colalesscoquette1.jpeg", "images/colalesscoquette2.jpeg"],
     desc: "Tela de Morley. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
@@ -542,90 +526,83 @@ const productos = [
     ],
     colores: [
       { c: "Blanca", s: 1 },
-      { c: "Beige", s: 1 },
-      { c: "Rosa", s: 1 }
+      { c: "Beige", s: 1 }
     ]
   },
   {
     id: "less_lovely",
-    sku: "Less Lovely",
+    sku: "Colaless Lovely",
     cat: "bombachas",
     subcat: "colaless",
     name: "Colaless Lovely",
     img: ["images/lesslovely1.jpeg", "images/lesslovely2.jpeg"],
     desc: "Tela con poliéster. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Beige", s: 1 },
-      { c: "Blanca", s: 3 },
-      { c: "Rosa", s: 3 }
+      { c: "Blanca", s: 2 },
+      { c: "Rosa", s: 1 }
     ]
   },
   {
     id: "less_rosa",
-    sku: "Less Rosa",
+    sku: "Colaless Rosa",
     cat: "bombachas",
     subcat: "colaless",
-    name: "Less Rosa",
+    name: "Colaless Rosa",
     img: ["images/lessrosa1.jpeg", "images/lessrosa2.jpeg"],
     desc: "Tela de morley. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Violeta", s: 2 },
-    ]
-  },
-  {
-    id: "colalessazalea",
-    sku: "Colaless Azalea art 227 Clara",
-    cat: "bombachas",
-    subcat: "colaless",
-    name: "Colaless Azalea",
-    img: ["images/lessazalea1.jpeg", "images/lessazalea2.jpeg"],
-    desc: "Tela de algodón con puntilla. Talle 36-44",
-    tipo: "multi",
-    talle: "Regular",
-    precios: [
-      { qty: 1, px: 3000 },
-      { qty: 2, px: 5500 },
-      { qty: 3, px: 7000 }
-    ],
-    colores: [
-      { c: "Blanco", s: 1 }
+      { c: "Violeta", s: 1 }
     ]
   },
   {
     id: "colalesslavanda",
-    sku: "Colaless Lavanda art 228 Clara",
+    sku: "Colaless Lavanda",
     cat: "bombachas",
     subcat: "colaless",
     name: "Colaless Lavanda",
     img: ["images/lesslavanda1.jpeg", "images/lesslavanda2.jpeg"],
     desc: "Tela de algodón. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3000 },
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Gris", s: 1 },
-      { c: "Rosa", s: 4 },
-      { c: "Negra", s: 0 },
-      { c: "Blanca", s: 3 }
-      ],
+      { c: "Rosa", s: 2 },
+      { c: "Blanca", s: 1 }
+    ]
+  },
+  {
+    id: "colaless-ck-x2",
+    sku: "Colaless Calvin Klein x2",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Calvin Klein (Pack x2)",
+    img: ["images/colaless-ck1.jpeg", "images/colaless-ck2.jpeg"], // Ajustar nombres de fotos
+    tipo: "var",
+    px: 9500,
+    var: [
+      { id: "ck_s", l: "Talle S", s: 4, px: 5000 },
+      { id: "ck_m", l: "Talle M", s: 4, px: 9500 },
+      { id: "ck_l", l: "Talle L", s: 8, px: 9500 },
+      { id: "ck_xl", l: "Talle XL", s: 8, px: 9500 }
+    ]
   },
   {
     id: "colaless-fressia",
@@ -642,12 +619,27 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "T.Único · Crema", s: 1 },
-      { c: "T.Único · Negro", s: 1 },
-      { c: "T.Único · Beige", s: 1 }
+      { c: "Crema", s: 2 }
     ]
   },
-      
+  {
+    id: "colaless-tiras-brillosas",
+    sku: "Colaless Tiras completas brillosas",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Tiras Completas Brillosas",
+    img: ["images/colaless-tiras-brillosas1.jpeg", "images/colaless-tiras-brillosas2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 }, // Revisar precio (estaba vacío en la planilla)
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Crema", s: 1 }
+    ]
+  },
+
   // --- Hilo ---
   {
     id: "lesshilo",
@@ -658,14 +650,13 @@ const productos = [
     img: ["images/hilo1.jpeg", "images/hilo2.jpeg", "images/hilo3.jpeg"],
     desc: "Less Hilo, frente encaje. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3500 },
       { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "Blanca", s: 1 },
-      { c: "Beige", s: 2 }
+      { c: "Beige", s: 1 }
     ]
   },
   {
@@ -677,17 +668,55 @@ const productos = [
     img: ["images/lesshilomoño1.jpeg", "images/lesshilomoño2.jpeg"],
     desc: "Less de hilo con detalle de moño. Talle 36-44",
     tipo: "multi",
-    talle: "Regular",
+    talle: "Único",
     precios: [
       { qty: 1, px: 3500 },
       { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "Blanca", s: 2 },
-      { c: "Negra", s: 1 },
+      { c: "Blanca", s: 1 }
+    ]
+  },
+  {
+    id: "less-hilo-microtul",
+    sku: "Less de Hilo Microtul",
+    cat: "bombachas",
+    subcat: "hilo",
+    name: "Less de Hilo Microtul",
+    img: ["images/lesshilomicrotul1.jpeg", "images/lesshilomicrotul2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 1 },
+      { c: "Negra", s: 2 },
       { c: "Roja", s: 1 }
     ]
   },
+  {
+    id: "less-hilo-encaje",
+    sku: "Less de Hilo Encaje",
+    cat: "bombachas",
+    subcat: "hilo",
+    name: "Less de Hilo Encaje",
+    img: ["images/lesshiloencaje1.jpeg", "images/lesshiloencaje2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Rojo", s: 3 },
+      { c: "Lila", s: 1 },
+      { c: "Negra", s: 1 },
+      { c: "Rosa", s: 3 }
+    ]
+  },
+  
 // --- Medias ---
   {
     id: "mediasmd",
@@ -698,7 +727,7 @@ const productos = [
     desc: "Talle 34-40. De Damas.",
     tipo: "simple",
     px: 3000,
-    s: 2
+    s: 1
   },
   {
     id: "mediasdeplush",
@@ -708,21 +737,22 @@ const productos = [
     img: ["images/mediasplush1.jpeg", "images/mediasplush2.jpeg", "images/mediasplush3.jpeg", "images/mediasplush4.jpeg", "images/mediasplush5.jpeg", "images/mediasplush6.jpeg", "images/mediasplush7.jpeg"],
     desc: "Talle único, elastizadas, de morley con polar interior.",
     tipo: "simple",
-    px: 3500,
+    px: 3000,
     s: 13
   },
   {
     id: "soquetesclasicos",
     sku: "Soquetes Clasicos",
     cat: "medias",
-    name: "Soquetes Clásicos (Pack x3 pares)",
+    name: "Medias Común (Pack x3 pares)",
     img: ["images/soquetes1.jpeg", "images/soquete2.jpeg", "images/soquete3.jpeg"],
     desc: "Soquetes clásicos. Pack x3 pares.",
     tipo: "simple",
     px: 3000,
     s: 4
   },
-  // --- CONJUNTOS ---
+  
+// --- CONJUNTOS ---
 // --- Triángulo Soft ---
   {
     id: "cala",
@@ -764,11 +794,7 @@ const productos = [
     tipo: "var",
     px: 9990,
     var: [
-      { id: "ln85be", l: "T.85 · Beige", s: 1 },
-      { id: "ln90g", l: "T.90 · Gris", s: 1 },
-      { id: "ln95b", l: "T.95 · Blanco", s: 1 },
-      { id: "ln95g", l: "T.95 · Gris", s: 1 },
-      { id: "ln100n", l: "T.100 · Negro", s: 1 }
+      { id: "ln95b", l: "T.95 · Blanco", s: 1 }
     ]
   },
   {
@@ -782,10 +808,8 @@ const productos = [
     tipo: "var",
     px: 12490,
     var: [
-      { id: "crisantemo_100_celeste", l: "T.100 · Celeste", s: 1 },
-      { id: "cr95n", l: "T.95 · Negro", s: 1 },
-      { id: "cr100b", l: "T.100 · Blanco", s: 1 },
       { id: "cr100be", l: "T.100 · Beige", s: 1 },
+      { id: "cr100b", l: "T.100 · Blanco", s: 1 },
       { id: "cr100ce", l: "T.100 · Celeste", s: 1 }
     ]
   },
@@ -800,9 +824,7 @@ const productos = [
     tipo: "var",
     px: 11990,
     var: [
-      { id: "mg90v", l: "T.90 · Violeta", s: 2 },
       { id: "mg90b", l: "T.90 · Blanco", s: 1 },
-      { id: "mg90r", l: "T.90 · Rosa", s: 1 },
       { id: "mg95n", l: "T.95 · Negro", s: 2 },
       { id: "mg100v", l: "T.100 · Violeta", s: 1 },
       { id: "mg100r", l: "T.100 · Rosa", s: 2 },
@@ -820,27 +842,7 @@ const productos = [
     tipo: "var",
     px: 11990,
     var: [
-      { id: "an85rc", l: "T.85 · Rojo con crema", s: 1 },
-      { id: "an90rr", l: "T.90 · Rojo con rosa", s: 1 },
-      { id: "an95rr", l: "T.95 · Rojo con rosa", s: 1 },
-      { id: "an100rc", l: "T.100 · Rojo con crema", s: 2 }
-    ]
-  },
-  {
-    id: "amaranto",
-    sku: "Amaranto Art 337 Clara",
-    cat: "conjuntos",
-    subcat: "triangulo-soft",
-    name: "Amaranto",
-    img: ["images/amaranto1.jpeg", "images/amaranto2.jpeg", "images/amaranto3.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 11490,
-    var: [
-      { id: "am90be", l: "T.90 · Beige", s: 1 },
-      { id: "am95n", l: "T.95 · Negro", s: 1 },
-      { id: "am95b", l: "T.95 · Blanco", s: 1 },
-      { id: "am100be", l: "T.100 · Beige", s: 1 }
+      { id: "an100rc", l: "T.100 · Rojo y Crema", s: 2 }
     ]
   },
   {
@@ -854,11 +856,7 @@ const productos = [
     tipo: "var",
     px: 12490,
     var: [
-      { id: "pr85g", l: "T.85 · Gris", s: 1 },
-      { id: "pr90be", l: "T.90 · Beige", s: 1 },
-      { id: "pr90g", l: "T.90 · Gris", s: 1 },
-      { id: "pr95n", l: "T.95 · Negro", s: 1 },
-      { id: "pr100b", l: "T.100 · Blanco", s: 1 }
+      { id: "pr90be", l: "T.90 · Beige", s: 1 } // En la planilla decía "90 95?", revisalo por las dudas
     ]
   },
   {
@@ -872,33 +870,26 @@ const productos = [
     tipo: "var",
     px: 12490,
     var: [
-      { id: "cmp85be", l: "T.85 · Beige", s: 1 },
-      { id: "cmp85v", l: "T.85 · Violeta", s: 1 },
-      { id: "cmp90b", l: "T.90 · Blanco", s: 1 },
-      { id: "cmp95r", l: "T.95 · Rosa", s: 1 },
       { id: "cmp100v", l: "T.100 · Violeta", s: 1 },
       { id: "cmp100n", l: "T.100 · Negro", s: 1 }
     ]
   },
   {
-    id: "tiare",
-    sku: "Tiare Zinnia",
+    id: "samantha",
+    sku: "Samantha",
     cat: "conjuntos",
-    subcat: "bralette",
-    name: "Tiare",
-    img: ["images/tiare1.jpeg", "images/tiare2.jpeg", "images/tiare3.jpeg", "images/tiare4.jpeg"],
+    subcat: "triangulo-soft",
+    name: "Samantha",
+    img: ["images/samantha1.jpeg", "images/samantha2.jpeg"], // Ajustar nombres de fotos
     desc: "...",
     tipo: "var",
-    px: 12490,
+    px: 12490, // Revisar precio (estaba vacío en la planilla)
     var: [
-      { id: "tia85g", l: "T.85 · Gris", s: 1 },
-      { id: "tia90n", l: "T.90 · Negro", s: 1 },
-      { id: "tia90g", l: "T.90 · Gris", s: 1 },
-      { id: "tia95be", l: "T.95 · Beige", s: 1 },
-      { id: "tia100b", l: "T.100 · Blanco", s: 1 },
+      { id: "sm100r", l: "T.100 · Rosa", s: 1 }
     ]
   },
-  // --- Armados ---
+  
+// --- Armados ---
   {
     id: "gardenia",
     sku: "Gardenia Kim",
@@ -910,8 +901,6 @@ const productos = [
     tipo: "var",
     px: 12490,
     var: [
-      { id: "gd85b", l: "T.85 · Blanco", s: 1 },
-      { id: "gd85bo", l: "T.85 · Bordo", s: 1 },
       { id: "gd100b", l: "T.100 · Blanco", s: 2 }
     ]
   },
@@ -926,14 +915,10 @@ const productos = [
     tipo: "var",
     px: 12990,
     var: [
-      { id: "az85n", l: "T.85 · Negro", s: 1 },
-      { id: "az90b", l: "T.90 · Blanco", s: 1 },
-      { id: "az90n", l: "T.90 · Negro", s: 1 },
-      { id: "az95be", l: "T.95 · Beige", s: 1 },
       { id: "az100r", l: "T.100 · Rosa", s: 1 }
     ]
   },
- {
+  {
     id: "iris",
     sku: "Iris Corina",
     cat: "conjuntos",
@@ -942,16 +927,12 @@ const productos = [
     img: ["images/iris1.jpeg", "images/iris2.jpeg", "images/iris3.jpeg", "images/iris4.jpeg"],
     desc: "...",
     tipo: "var",
-    px: 12990,
+    px: 12490,
     var: [
-      { id: "ir85br", l: "T.85 · Blanco y Rojo", s: 1 },
-      { id: "ir95bc", l: "T.95 · Blanco y Celeste", s: 1 },
-      { id: "ir95bm", l: "T.95 · Blanco y Marron", s: 1 },
-      { id: "ir100bc", l: "T.100 · Blanco y Celeste", s: 1 },
       { id: "ir100n", l: "T.100 · Negro", s: 1 }
     ]
   },
- {
+  {
     id: "hortensia",
     sku: "Hortensia Art 317 Clara",
     cat: "conjuntos",
@@ -962,29 +943,10 @@ const productos = [
     tipo: "var",
     px: 12990,
     var: [
-      { id: "ht85rj", l: "T.85 · Rojo", s: 1 },
-      { id: "ht90n", l: "T.90 · Negro", s: 1 },
-      { id: "ht90b", l: "T.90 · Blanco", s: 1 },
-      { id: "ht95rj", l: "T.95 · Rojo", s: 1 },
-      { id: "ht100b", l: "T.100 · Blanco", s: 1 },
-      { id: "ht100n", l: "T.100 · Negro", s: 1 }
+      { id: "ht100b", l: "T.100 · Blanco", s: 1 }
     ]
   },
   {
-    id: "madreselva",
-    sku: "Madreselva Art 334 Clara",
-    cat: "conjuntos",
-    subcat: "armados",
-    name: "Madreselva",
-    img: ["images/madreselva1.jpeg", "images/madreselva2.jpeg", "images/madreselva3.jpeg", "images/madreselva4.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 12990,
-    var: [
-      { id: "ms100b", l: "T.100 · Blanco", s: 1 }
-    ]
-  },
-      {
     id: "sakura",
     sku: "Sakura Sabina",
     cat: "conjuntos",
@@ -995,30 +957,7 @@ const productos = [
     tipo: "var",
     px: 12990,
     var: [
-      { id: "sk90b", l: "T.90 · Blanco", s: 1 },
-      { id: "sk90bo", l: "T.90 · Bordo", s: 1 },
-      { id: "sk95bo", l: "T.95 · Bordo", s: 1 },
-      { id: "sk95n", l: "T.95 · Negro", s: 1 },
       { id: "sk100b", l: "T.100 · Blanco", s: 1 }
-    ]
-  },
-  {
-    id: "manzanilla",
-    sku: "Manzanilla Art 367 Clara",
-    cat: "conjuntos",
-    subcat: "armados",
-    name: "Manzanilla",
-    img: ["images/manzanilla1.jpeg", "images/manzanilla2.jpeg", "images/manzanilla3.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 12490,
-    var: [
-      { id: "mzn85c", l: "T.85 · Crema", s: 1 },
-      { id: "mzn90bo", l: "T.90 · Bordo", s: 1 },
-      { id: "mzn90b", l: "T.90 · Blanco", s: 1 },
-      { id: "mzn95n", l: "T.95 · Negro", s: 1 },
-      { id: "mzn100c", l: "T.100 · Crema", s: 1 },
-      { id: "mzn100b", l: "T.100 · Blanco", s: 1 }
     ]
   },
   {
@@ -1032,14 +971,39 @@ const productos = [
     tipo: "var",
     px: 12490,
     var: [
-      { id: "ip85b", l: "T.85 · Blanco", s: 1 },
-      { id: "ip85rs", l: "T.85 · Rosa", s: 1 },
-      { id: "ip95rs", l: "T.95 · Rosa", s: 1 },
-      { id: "ip95b", l: "T.95 · Blanco", s: 1 },
       { id: "ip100cl", l: "T.100 · Celeste", s: 1 }
     ]
   },
-  // --- Bralette ---
+  {
+    id: "manzanilla",
+    sku: "Manzanilla Art 367 Clara",
+    cat: "conjuntos",
+    subcat: "armados",
+    name: "Manzanilla",
+    img: ["images/manzanilla1.jpeg", "images/manzanilla2.jpeg", "images/manzanilla3.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 12490,
+    var: [
+      { id: "mzn100b", l: "T.100 · Blanco", s: 1 }
+    ]
+  },
+  {
+    id: "samantha-armado",
+    sku: "Samantha",
+    cat: "conjuntos",
+    subcat: "armados",
+    name: "Samantha",
+    img: ["images/samantha-armado1.jpeg", "images/samantha-armado2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 13490, // Revisar precio (estaba vacío en la planilla)
+    var: [
+      { id: "sma90r", l: "T.90 · Rojo", s: 1 }
+    ]
+  },
+  
+ // --- Bralette ---
   {
     id: "begonia",
     sku: "Begonia Alice",
@@ -1093,8 +1057,8 @@ const productos = [
     tipo: "var",
     px: 9990,
     var: [
-      { id: "al85n1", l: "T.85 · Negro", s: 1 },
-      { id: "al85n2", l: "T.85 · Negro", s: 1 },
+      { id: "al85n", l: "T.85 · Negro", s: 1 },
+      { id: "al90n", l: "T.90 · Negro", s: 1 },
       { id: "al90g", l: "T.90 · Gris", s: 1 }
     ]
   },
@@ -1113,20 +1077,6 @@ const productos = [
     ]
   },
   {
-    id: "dahlia",
-    sku: "Dahlia Valentina",
-    cat: "conjuntos",
-    subcat: "bralette",
-    name: "Dahlia",
-    img: ["images/dahlia1.jpeg", "images/dahlia2.jpeg", "images/dahlia3.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 12990,
-    var: [
-      { id: "dh115r", l: "T.115 · Rosa", s: 1 }
-    ]
-  },
-  {
     id: "lirio",
     sku: "Lirio Aylin Juvenil",
     cat: "conjuntos",
@@ -1135,7 +1085,7 @@ const productos = [
     img: ["images/lirio1.jpeg", "images/lirio2.jpeg", "images/lirio3.jpeg"],
     desc: "...",
     tipo: "var",
-    px: 9490,
+    px: 9990,
     var: [
       { id: "lrT4b", l: "T.4 · Blanco", s: 1 },
       { id: "lrT4a", l: "T.4 · Amarillo", s: 2 }
@@ -1147,7 +1097,7 @@ const productos = [
     cat: "conjuntos",
     subcat: "bralette",
     name: "Calvin Klein",
-    img: ["images/ck1.jpeg","images/ck2.jpeg"],
+    img: ["images/ck1.jpeg", "images/ck2.jpeg"],
     desc: "...",
     tipo: "var",
     px: 9990,
@@ -1183,7 +1133,6 @@ const productos = [
     tipo: "var",
     px: 9990,
     var: [
-      { id: "rs85rj", l: "T.85 · Rojo", s: 1 },
       { id: "rs90rj", l: "T.90 · Rojo", s: 1 }
     ]
   },
@@ -1215,8 +1164,7 @@ const productos = [
     tipo: "var",
     px: 10990,
     var: [
-      { id: "amp85m", l: "T.85 · Marron", s: 1 },
-      { id: "amp85n", l: "T.85 · Negro", s: 1 }
+      { id: "amp85m", l: "T.85 · Marron", s: 1 }
     ]
   },
   {
@@ -1231,11 +1179,10 @@ const productos = [
     px: 11990,
     var: [
       { id: "orq85n", l: "T.85 · Negro", s: 1 },
-      { id: "orq85ro", l: "T.85 · Rosa oscuro", s: 1 },
       { id: "orq90b", l: "T.90 · Blanco", s: 1 },
-      { id: "orq95r", l: "T.95 · Rosa", s: 1 },
-      { id: "orq100ro", l: "T.100 · Rosa oscuro", s: 1 },
-      { id: "orq100r", l: "T.100 · Rosa", s: 1 }
+      { id: "orq95rc", l: "T.95 · Rosa Claro", s: 1 },
+      { id: "orq100ro", l: "T.100 · Rosa Oscuro", s: 1 },
+      { id: "orq100rc", l: "T.100 · Rosa Claro", s: 1 }
     ]
   },
   {
@@ -1247,7 +1194,7 @@ const productos = [
     img: ["images/nenufar1.jpeg", "images/nenufar2.jpeg", "images/nenufar3.jpeg", "images/nenufar4.jpeg", "images/nenufar5.jpeg", "images/nenufar6.jpeg"],
     desc: "...",
     tipo: "var",
-    px: 9900,
+    px: 9990,
     var: [
       { id: "nn90cr", l: "T.90 · Crema", s: 1 },
       { id: "nn95rj", l: "T.95 · Rojo", s: 1 },
@@ -1256,8 +1203,59 @@ const productos = [
       { id: "nn100cr", l: "T.100 · Crema", s: 1 }
     ]
   },
+  {
+    id: "red-bralette",
+    sku: "Red",
+    cat: "conjuntos",
+    subcat: "bralette",
+    name: "Red",
+    img: ["images/red1.jpeg", "images/red2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 9990,
+    var: [
+      { id: "rd85b", l: "T.85 · Blanco", s: 1 }
+    ]
+  },
+  {
+    id: "samantha-conj-1",
+    sku: "Samantha Conj 1",
+    cat: "conjuntos",
+    subcat: "bralette",
+    name: "Samantha Conj 1",
+    img: ["images/samantha-conj1-1.jpeg", "images/samantha-conj1-2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 10990, // Revisar precio (estaba vacío en la planilla)
+    var: [
+      { id: "smc1_85b", l: "T.85 · Blanco", s: 1 },
+      { id: "smc1_85bo", l: "T.85 · Bordo", s: 1 },
+      { id: "smc1_90bo", l: "T.90 · Bordo", s: 1 },
+      { id: "smc1_95b", l: "T.95 · Blanco", s: 1 },
+      { id: "smc1_100r", l: "T.100 · Rojo", s: 1 }
+    ]
+  },
+  {
+    id: "samantha-conj-2",
+    sku: "Samantha Conj 2 Tiras Finas",
+    cat: "conjuntos",
+    subcat: "bralette",
+    name: "Samantha Conj 2 Tiras Finas",
+    img: ["images/samantha-conj2-1.jpeg", "images/samantha-conj2-2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 10990, // Revisar precio (estaba vacío en la planilla)
+    var: [
+      { id: "smc2_85be", l: "T.85 · Beige", s: 1 },
+      { id: "smc2_85r", l: "T.85 · Rojo", s: 1 },
+      { id: "smc2_90be", l: "T.90 · Beige", s: 1 },
+      { id: "smc2_95b", l: "T.95 · Blanco", s: 1 },
+      { id: "smc2_100n", l: "T.100 · Negro", s: 1 },
+      { id: "smc2_100r", l: "T.100 · Rojo", s: 1 }
+    ]
+  },
       
-  // --- Bralette con Aro ---
+ // --- Bralette con Aro ---
   {
     id: "loto",
     sku: "Loto Grecia 6",
@@ -1269,8 +1267,8 @@ const productos = [
     tipo: "var",
     px: 11490,
     var: [
-      { id: "lt85b", l: "T.85 · Blanco", s: 1 },
-      { id: "lt85n", l: "T.85 · Negro", s: 1 }
+      { id: "lt85n", l: "T.85 · Negro", s: 1 },
+      { id: "lt85b", l: "T.85 · Blanco", s: 1 }
     ]
   },
   {
@@ -1285,7 +1283,6 @@ const productos = [
     px: 11490,
     var: [
       { id: "vt85b", l: "T.85 · Blanco", s: 1 },
-      { id: "vt95rj", l: "T.95 · Rojo", s: 1 },
       { id: "vt100rj", l: "T.100 · Rojo", s: 1 }
     ]
   },
@@ -1332,13 +1329,12 @@ const productos = [
     var: [
       { id: "dl85r", l: "T.85 · Rosa", s: 1 },
       { id: "dl90n", l: "T.90 · Negro", s: 1 },
-      { id: "dl90c", l: "T.90 · Celeste", s: 1 },
       { id: "dl95r", l: "T.95 · Rosa", s: 1 },
       { id: "dl95be", l: "T.95 · Beige", s: 1 },
       { id: "dl100n", l: "T.100 · Negro", s: 1 }
     ]
   },
-      {
+  {
     id: "liz",
     sku: "Liz Art 510 Clara",
     cat: "conjuntos",
@@ -1355,81 +1351,112 @@ const productos = [
       { id: "liz120c", l: "T.120 · Crema", s: 1 }
     ]
   },
- // --- Boxers ---
-  {
-    id: "boxerck",
-    sku: "Boxer CK",
-    cat: "boxers",
-    name: "Bóxer CK",
-    img: ["images/boxerck1.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 7990,
-    var: [
-      { id: "cklaz", l: "Talle L · Azul", s: 1 },
-      { id: "ckxlg", l: "Talle XL · Gris", s: 1 },
-      { id: "ckxlaz", l: "Talle XL · Azul", s: 1 },
-      { id: "ckxxln", l: "Talle XXL · Negro", s: 1 }
-    ]
-  },
-  {
-    id: "boxerdufour",
-    sku: "Boxer Dufour de Poliester",
-    cat: "boxers",
-    name: "Bóxer Dufour de Poliester",
-    img: ["images/boxerdufour1.jpeg"],
-    desc: "...",
-    tipo: "var",
-    px: 6990,
-    var: [
-      { id: "dflgc", l: "Talle L · Gris Claro", s: 1 }
-    ]
-  },
-  {
-    id: "boxerdufouralgodon",
-    sku: "Boxer Dufour de Algodon",
-    cat: "boxers",
-    name: "Bóxer Dufour Algodón",
-    img: ["images/dufouralgodon1.jpeg", "images/dufouralgodon2.jpeg", "images/dufouralgodon3.jpeg"],
-    desc: "75% algodón",
-    tipo: "var",
-    px: 7990,
-    var: [
-      { id: "dfaln", l: "Talle L · Negro", s: 1 },
-      { id: "dfalxlg", l: "Talle L (XL) · Gris", s: 1 },
-      { id: "dfalxxln", l: "Talle L (XXL) · Negro", s: 1}
-    ]
-  },
-  // --- Prendas ---
+  
+// --- Prendas ---
+ // --- Prendas ---
   {
     id: "pijama2piezas",
     sku: "Pijama 2 piezas",
     cat: "prendas",
     name: "Pijama 2 Piezas",
-    img: ["images/pijama1.jpeg", "images/pijama2.jpeg", "images/pijama3.jpeg", "images/pijama4.jpeg", "images/pijama5.jpeg", "images/pijama6.jpeg", "images/pijama7.jpeg"], // Reemplazá por las rutas de tus fotos reales
+    img: ["images/pijama1.jpeg", "images/pijama2.jpeg", "images/pijama3.jpeg", "images/pijama4.jpeg", "images/pijama5.jpeg", "images/pijama6.jpeg", "images/pijama7.jpeg"],
     desc: "Hermoso pijama de 2 piezas, súper cómodo.",
     tipo: "var",
+    px: 13990,
     var: [
-      { id: "pijama_95_rojo", l: "T.95 — Rojo", s: 1 },
-      { id: "pijama_100_celeste", l: "T.100 — Celeste", s: 1 },
-      { id: "pijama_100_marron", l: "T.100 — Marrón", s: 1 }
-    ],
-    px: 13490
+      { id: "pijama_100_celeste", l: "T.100 · Celeste", s: 1 },
+      { id: "pijama_100_marron", l: "T.100 · Marrón", s: 1 }
+    ]
+  },
+  {
+    id: "pijama-broche-adelante",
+    sku: "Pijama Broche Adelante",
+    cat: "prendas",
+    name: "Pijama Broche Adelante",
+    img: ["images/pijama-broche1.jpeg", "images/pijama-broche2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 13990,
+    var: [
+      { id: "pba_85_rojo", l: "T.85 · Rojo", s: 1 },
+      { id: "pba_90_rojo", l: "T.90 · Rojo", s: 1 },
+      { id: "pba_90_rosa", l: "T.90 · Rosa", s: 1 },
+      { id: "pba_95_lila", l: "T.95 · Lila", s: 1 },
+      { id: "pba_100_marron", l: "T.100 · Marrón", s: 1 },
+      { id: "pba_100_celeste", l: "T.100 · Celeste", s: 1 }
+    ]
+  },
+  {
+    id: "pijama-morley",
+    sku: "Pijama Morley",
+    cat: "prendas",
+    name: "Pijama Morley",
+    img: ["images/pijama-morley1.jpeg", "images/pijama-morley2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 13990,
+    var: [
+      { id: "pm_85_gris", l: "T.85 · Gris", s: 1 },
+      { id: "pm_95_azul", l: "T.95 · Azul", s: 1 },
+      { id: "pm_100_rosa", l: "T.100 · Rosa", s: 1 },
+      { id: "pm_100_gris", l: "T.100 · Gris", s: 1 }
+    ]
+  },
+  {
+    id: "camison-de-tul",
+    sku: "Camison de Tul",
+    cat: "prendas",
+    name: "Camisón de Tul",
+    img: ["images/camison-tul1.jpeg", "images/camison-tul2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 13990,
+    var: [
+      { id: "ct_85_negro", l: "T.85 · Negro", s: 1 },
+      { id: "ct_85_rojo", l: "T.85 · Rojo", s: 1 },
+      { id: "ct_90_blanco", l: "T.90 · Blanco", s: 1 },
+      { id: "ct_95_negro", l: "T.95 · Negro", s: 1 },
+      { id: "ct_100_rojo", l: "T.100 · Rojo", s: 1 }
+    ]
+  },
+ {
+    id: "body-de-tul-hilo",
+    sku: "Body de Tul Hilo",
+    cat: "prendas",
+    name: "Body de Tul Hilo",
+    img: ["images/body-tul1.jpeg", "images/body-tul2.jpeg"], // Ajustar nombres de fotos
+    desc: "...",
+    tipo: "var",
+    px: 13990,
+    var: [
+      { id: "bth_85_blanco", l: "T.85 · Blanco", s: 1 },
+      { id: "bth_85_gris", l: "T.85 · Gris", s: 1 },
+      { id: "bth_90_gris", l: "T.90 · Gris", s: 1 },
+      { id: "bth_90_negro", l: "T.90 · Negro", s: 1 },
+      { id: "bth_90_bordo", l: "T.90 · Bordo", s: 1 },
+      { id: "bth_95_rojo", l: "T.95 · Rojo", s: 1 },
+      { id: "bth_95_negro", l: "T.95 · Negro", s: 1 },
+      { id: "bth_95_blanco", l: "T.95 · Blanco", s: 1 },
+      { id: "bth_100_negro", l: "T.100 · Negro", s: 1 },
+      { id: "bth_100_rojo", l: "T.100 · Rojo", s: 1 },
+      { id: "bth_100_blanco", l: "T.100 · Blanco", s: 1 }
+    ]
   },
   {
     id: "calzasefectopiel",
-    sku: "Calzas efecto piel",
+    sku: "Calza Termica de Plush",
     cat: "prendas",
-    name: "Calzas Efecto Piel",
+    name: "Calza Térmica de Plush",
     img: ["images/pantys1.jpeg", "images/pantys2.jpeg", "images/pantys3.jpeg", "images/pantys4.jpeg"],
-    desc: "Calzas con efecto piel, ideales para el invierno.",
+    desc: "Calzas térmicas de plush, ideales para el invierno.",
     tipo: "var",
+    px: 13990,
     var: [
-      { id: "calza_piel_m", l: "M/L", s: 5 },
-      { id: "calza_piel_l", l: "XL/XXL", s: 9 }
-    ],
-    px: 13990
+      { id: "calza_piel_m", l: "M/L · Negro", s: 2 },
+      { id: "calza_piel_l", l: "L/XL · Negro", s: 6 }
+    ]
   },
+  
       // --- Bikinis ---
   {
     id: "basica-estampada",
@@ -1610,8 +1637,119 @@ const productos = [
       { id: "embm_nb", l: "Talle M · Negro b/blanco", s: 1 }
     ]
   },
-      // --- Sin Stock --- //
-    {
+ // --- Sin Stock ---
+  // (Nuevos sin stock de las planillas actualizadas)
+  {
+    id: "less-regulable-clasicas-art30",
+    sku: "Less Regulables Algodon Clasica",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Regulables Algodón Clásica",
+    img: ["images/regulableclasica1.jpeg", "images/regulableclasica2.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
+    ]
+  },
+  {
+    id: "less-de-algodon-elastico-ancho",
+    sku: "Less de Algodon Elastico Ancho",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less de Algodón Elástico Ancho",
+    img: ["images/less-de-algodon-elastico-ancho1.jpeg", "images/less-de-algodon-elastico-ancho2.jpeg", "images/less-de-algodon-elastico-ancho3.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanco", s: 0 }
+    ]
+  },
+  {
+    id: "less-tiras-brillosas",
+    sku: "Less Tiras Brillosas",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Tiras Brillosas",
+    img: ["images/less-tiras-brillosas1.jpeg", "images/less-tiras-brillosas2.jpeg", "images/less-tiras-brillosas3.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Blanco", s: 0 }
+    ]
+  },
+  {
+    id: "colaless-corte-v-morley",
+    sku: "Colaless Corte V Morley",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Corte V Morley",
+    img: ["images/colaless-corte-v-morley1.jpeg", "images/colaless-corte-v-morley2.jpeg"], // Ajustar nombres de fotos si tenés
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 4000 },
+      { qty: 2, px: 7500 },
+      { qty: 3, px: 10000 }
+    ],
+    colores: [
+      { c: "Rosa", s: 0 }
+    ]
+  },
+  {
+    id: "colaless-de-algodon-con-puntos-l",
+    sku: "Colaless de Algodon con Puntos L",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless de Algodón con Puntos L",
+    img: ["images/colalesspuntos1.jpeg", "images/colalesspuntos2.jpeg"],
+    tipo: "multi",
+    talle: "L",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
+    ]
+  },
+  {
+    id: "lessfrufru",
+    sku: "Colaless Fru Fru",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Fru Fru",
+    img: ["images/frufruestampada1.jpeg", "images/frufruestampada2.jpeg", "images/frufruestampada3.jpeg"],
+    desc: "Tela sintética y brillosa. Talle 34-42",
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Surtido", s: 0 }
+    ]
+  },
+
+  // (Los que ya tenías sin stock en el archivo original)
+  {
     id: "lessanchasmorley",
     sku: "Less anchas morley",
     cat: "bombachas",
@@ -1622,10 +1760,10 @@ const productos = [
     talle: "Regular",
     precios: [{ qty: 1, px: 3000 }, { qty: 2, px: 5500 }, { qty: 3, px: 7000 }],
     colores: [
-      { c: "Beige", s: 0 }, 
+      { c: "Beige", s: 0 }
     ]
   },
-   {
+  {
     id: "clavel",
     sku: "Clavel",
     cat: "conjuntos",
@@ -1634,10 +1772,9 @@ const productos = [
     desc: "...",
     tipo: "var",
     px: 11490,
-    var: [
-    ]
+    var: []
   },
-   {
+  {
     id: "girasol",
     sku: "Girasol",
     cat: "conjuntos",
@@ -1647,7 +1784,7 @@ const productos = [
     tipo: "var",
     px: 11990,
     var: [
-      { id: "girasol85n", l: "T.85 • Negro", s: 0 },
+      { id: "girasol85n", l: "T.85 • Negro", s: 0 }
     ]
   },
   {
@@ -1661,7 +1798,7 @@ const productos = [
     px: 7490,
     s: 0
   },
-   {
+  {
     id: "boxertommy",
     sku: "Boxer Tommy",
     cat: "boxers",
@@ -1670,10 +1807,9 @@ const productos = [
     desc: "...",
     tipo: "var",
     px: 6990,
-    var: [
-    ]
+    var: []
   },
-   {
+  {
     id: "vedetinasdealgodon",
     sku: "Vedetinas de Algodon",
     cat: "bombachas",
@@ -1689,16 +1825,10 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Blanca M", s: 2 },
-      { c: "Beige M", s: 2 },
-      { c: "Crema M", s: 1 },
-      { c: "Negra M", s: 1 },
-      { c: "Beige L", s: 2 },
-      { c: "Negra L", s: 1 },
-    
+      { c: "Blanca", s: 0 }
     ]
   },
-   {
+  {
     id: "vedetinas-morley-estampadas",
     sku: "Vedetinas Morley Estampadas",
     cat: "bombachas",
@@ -1712,16 +1842,15 @@ const productos = [
       { qty: 2, px: 5500 },
       { qty: 3, px: 7000 }
     ],
-    colores: [
-    ]
+    colores: []
   },
-       {
+  {
     id: "mimosa",
     sku: "Mimosa Beatriz",
     cat: "conjuntos",
     subcat: "armados",
     name: "Mimosa",
-    img: ["images/mimosa1.jpeg", "images/mimosa2.jpeg"], // Reemplazá por tus imágenes reales
+    img: ["images/mimosa1.jpeg", "images/mimosa2.jpeg"],
     desc: "...",
     tipo: "var",
     px: 12490,
@@ -1729,7 +1858,7 @@ const productos = [
       { id: "mm95r", l: "T.95 · Rosa", s: 0 }
     ]
   },
-       {
+  {
     id: "camelia",
     sku: "Camelia Theodora",
     cat: "conjuntos",
@@ -1743,7 +1872,7 @@ const productos = [
       { id: "cm95be", l: "T.95 · Beige", s: 0 }
     ]
   },
-       {
+  {
     id: "mediascapibaraceleste",
     sku: "Medias Capibara Celeste",
     cat: "medias",
@@ -1754,7 +1883,7 @@ const productos = [
     px: 3500,
     s: 0
   },
-   {
+  {
     id: "colaless-de-algodon-con-puntos",
     sku: "Colaless con Puntos",
     cat: "bombachas",
@@ -1769,9 +1898,271 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Blanca", s: 0 },
-      { c: "Beige", s: 0 },
-      { c: "Crema", s: 0 }
+      { c: "Blanca", s: 0 }
+    ]
+  },
+ // --- Sin Stock ---
+  // (Nuevos sin stock de las planillas actualizadas)
+  {
+    id: "less-regulable-clasicas-art30",
+    sku: "Less Regulables Algodon Clasica",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Regulables Algodón Clásica",
+    img: ["images/regulableclasica1.jpeg", "images/regulableclasica2.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
+    ]
+  },
+  {
+    id: "less-de-algodon-elastico-ancho",
+    sku: "Less de Algodon Elastico Ancho",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less de Algodón Elástico Ancho",
+    img: ["images/less-de-algodon-elastico-ancho1.jpeg", "images/less-de-algodon-elastico-ancho2.jpeg", "images/less-de-algodon-elastico-ancho3.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanco", s: 0 }
+    ]
+  },
+  {
+    id: "less-tiras-brillosas",
+    sku: "Less Tiras Brillosas",
+    cat: "bombachas",
+    subcat: "regulable",
+    name: "Less Tiras Brillosas",
+    img: ["images/less-tiras-brillosas1.jpeg", "images/less-tiras-brillosas2.jpeg", "images/less-tiras-brillosas3.jpeg"],
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Blanco", s: 0 }
+    ]
+  },
+  {
+    id: "colaless-corte-v-morley",
+    sku: "Colaless Corte V Morley",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Corte V Morley",
+    img: ["images/colaless-corte-v-morley1.jpeg", "images/colaless-corte-v-morley2.jpeg"], // Ajustar nombres de fotos si tenés
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 4000 },
+      { qty: 2, px: 7500 },
+      { qty: 3, px: 10000 }
+    ],
+    colores: [
+      { c: "Rosa", s: 0 }
+    ]
+  },
+  {
+    id: "colaless-de-algodon-con-puntos-l",
+    sku: "Colaless de Algodon con Puntos L",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless de Algodón con Puntos L",
+    img: ["images/colalesspuntos1.jpeg", "images/colalesspuntos2.jpeg"],
+    tipo: "multi",
+    talle: "L",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
+    ]
+  },
+  {
+    id: "lessfrufru",
+    sku: "Colaless Fru Fru",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless Fru Fru",
+    img: ["images/frufruestampada1.jpeg", "images/frufruestampada2.jpeg", "images/frufruestampada3.jpeg"],
+    desc: "Tela sintética y brillosa. Talle 34-42",
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Surtido", s: 0 }
+    ]
+  },
+
+  // (Los que ya tenías sin stock en el archivo original)
+  {
+    id: "lessanchasmorley",
+    sku: "Less anchas morley",
+    cat: "bombachas",
+    name: "Less Anchas de Morley",
+    img: ["images/lessanchamorley1.jpeg", "images/lessanchamorley2.jpeg", "images/lessanchamorley3.jpeg", "images/lessanchamorley4.jpeg"],
+    desc: "Tela de Morley y elastico ancho. Talle 36-44",
+    tipo: "multi",
+    talle: "Regular",
+    precios: [{ qty: 1, px: 3000 }, { qty: 2, px: 5500 }, { qty: 3, px: 7000 }],
+    colores: [
+      { c: "Beige", s: 0 }
+    ]
+  },
+  {
+    id: "clavel",
+    sku: "Clavel",
+    cat: "conjuntos",
+    name: "Clavel",
+    img: ["images/clavel1.jpeg", "images/clavel2.jpeg", "images/clavel3.jpeg", "images/clavel4.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 11490,
+    var: []
+  },
+  {
+    id: "girasol",
+    sku: "Girasol",
+    cat: "conjuntos",
+    name: "Girasol",
+    img: ["images/girasol1.jpeg", "images/girasol2.jpeg", "images/girasol3.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 11990,
+    var: [
+      { id: "girasol85n", l: "T.85 • Negro", s: 0 }
+    ]
+  },
+  {
+    id: "calzastermicas",
+    sku: "Calzas termicas",
+    cat: "prendas",
+    name: "Calzas Térmicas",
+    img: ["images/termica1.jpeg", "images/termica2.jpeg", "images/termica3.jpeg"],
+    desc: "...",
+    tipo: "simple",
+    px: 7490,
+    s: 0
+  },
+  {
+    id: "boxertommy",
+    sku: "Boxer Tommy",
+    cat: "boxers",
+    name: "Bóxer Tommy",
+    img: ["images/boxertommy.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 6990,
+    var: []
+  },
+  {
+    id: "vedetinasdealgodon",
+    sku: "Vedetinas de Algodon",
+    cat: "bombachas",
+    subcat: "vedetina",
+    name: "Vedetinas de Algodón",
+    img: ["images/vedetinasalgodon1.jpeg", "images/vedetinasalgodon2.jpeg", "images/vedetinasalgodon3.jpeg", "images/vedetinasalgodon4.jpeg", "images/vedetinasalgodon5.jpeg", "images/vedetinasalgodon6.jpeg", "images/vedetinasalgodon7.jpeg"],
+    desc: "Tela de algodón. Talles M y L.",
+    tipo: "multi",
+    talle: "Regular",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
+    ]
+  },
+  {
+    id: "vedetinas-morley-estampadas",
+    sku: "Vedetinas Morley Estampadas",
+    cat: "bombachas",
+    subcat: "vedetina",
+    name: "Vedetinas Morley Estampadas",
+    img: ["images/vedetinasestampadasmorley1.jpeg", "images/vedetinasestampadasmorley2.jpeg", "images/vedetinasestampadasmorley3.jpeg", "images/vedetinasestampadasmorley4.jpeg"],
+    tipo: "multi",
+    talle: "Regular",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: []
+  },
+  {
+    id: "mimosa",
+    sku: "Mimosa Beatriz",
+    cat: "conjuntos",
+    subcat: "armados",
+    name: "Mimosa",
+    img: ["images/mimosa1.jpeg", "images/mimosa2.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 12490,
+    var: [
+      { id: "mm95r", l: "T.95 · Rosa", s: 0 }
+    ]
+  },
+  {
+    id: "camelia",
+    sku: "Camelia Theodora",
+    cat: "conjuntos",
+    subcat: "armados",
+    name: "Camelia",
+    img: ["images/camelia1.jpeg", "images/camelia2.jpeg", "images/camelia3.jpeg", "images/camelia4.jpeg"],
+    desc: "...",
+    tipo: "var",
+    px: 12490,
+    var: [
+      { id: "cm95be", l: "T.95 · Beige", s: 0 }
+    ]
+  },
+  {
+    id: "mediascapibaraceleste",
+    sku: "Medias Capibara Celeste",
+    cat: "medias",
+    name: "Medias Capibara Celeste",
+    img: ["images/mediascapibara1.jpeg", "images/mediascapibara2.jpeg", "images/mediascapibara3.jpeg"],
+    desc: "Medias estampadas diseño Capibara Celeste.",
+    tipo: "simple",
+    px: 3500,
+    s: 0
+  },
+  {
+    id: "colaless-de-algodon-con-puntos",
+    sku: "Colaless con Puntos",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless de algodon con Puntos",
+    img: ["images/colalesspuntos1.jpeg", "images/colalesspuntos2.jpeg"],
+    tipo: "multi",
+    talle: "Regular",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Blanca", s: 0 }
     ]
   },
   {
@@ -1787,5 +2178,4 @@ const productos = [
     var: [
       { id: "jc90b", l: "T.90 · Blanco", s: 0 }
     ]
-  },
-];
+  }
