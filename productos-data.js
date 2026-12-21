@@ -3,21 +3,21 @@ const productos = [
   
 // --- Vedetinas ---
   {
-    id: "vedetinas-xl",
-    sku: "Vedetinas XL",
+    id: "vedetina-rosa",
+    sku: "Vedetina Rosa",
     cat: "bombachas",
     subcat: "vedetina",
-    name: "Vedetinas XL",
-    img: ["images/vedetinasxl1.jpeg", "images/vedetinasxl2.jpeg", "images/vedetinasxl3.jpeg"],
+    name: "Vedetina Rosa",
+    img: ["images/vedetina-rosa1.jpeg", "images/vedetina-rosa2.jpeg"], // Ajustar nombres de fotos
     tipo: "multi",
-    talle: "XL",
+    talle: "Único",
     precios: [
-      { qty: 1, px: 4000 },
-      { qty: 2, px: 7500 },
-      { qty: 3, px: 10000 }
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "T.XL · Crema", s: 1 }
+      { c: "Rosa", s: 7 }
     ]
   },
   {
@@ -34,9 +34,9 @@ const productos = [
       { qty: 2, px: 8000 }
     ],
     colores: [
-      { c: "T.XXL · Negra", s: 3 },
+      { c: "T.XXL · Negra", s: 2 },
       { c: "T.XXL · Roja", s: 3 },
-      { c: "T.XXL · Gris", s: 5 },
+      { c: "T.XXL · Gris", s: 4 },
       { c: "T.XXL · Blanca", s: 3 },
       { c: "T.XXL · Beige", s: 3 },
       { c: "T.XXL · Crema", s: 1 }
@@ -56,9 +56,8 @@ const productos = [
       { qty: 2, px: 8000 }
     ],
     colores: [
-      { c: "T.XL · Crema", s: 1 },
       { c: "T.XL · Roja", s: 1 },
-      { c: "T.XL · Gris", s: 2 }
+      { c: "T.XL · Gris", s: 1 }
     ]
   },
   {
@@ -100,6 +99,27 @@ const productos = [
       { c: "T.Único · Gris", s: 2 }
     ]
   },
+  {
+    id: "bombachas-especiales-2",
+    sku: "Bombachas Especiales 4000",
+    cat: "bombachas",
+    subcat: "universal",
+    name: "Bombachas Especiales",
+    img: ["images/bombachas-especiales-2-1.jpeg", "images/bombachas-especiales-2-2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 4000 },
+      { qty: 2, px: 7500 },
+      { qty: 3, px: 10000 }
+    ],
+    colores: [
+      { c: "T.Único · Rojo", s: 3 },
+      { c: "T.Único · Blanco", s: 2 },
+      { c: "T.Único · Lila", s: 3 },
+      { c: "T.Único · Negro", s: 2 }
+    ]
+  },
 
   // --- Regulables ---
   {
@@ -121,7 +141,8 @@ const productos = [
       { c: "Blanca", s: 5 },
       { c: "Negra", s: 1 },
       { c: "Roja", s: 1 },
-      { c: "Beige", s: 1 }
+      { c: "Beige", s: 1 },
+      { c: "Rosa", s: 8 }
     ]
   },
   {
@@ -157,7 +178,7 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Negra", s: 1 },
+      { c: "Negra", s: 2 },
       { c: "Blanca", s: 6 },
       { c: "Beige", s: 2 },
       { c: "Roja", s: 1 }
@@ -178,8 +199,8 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Gris", s: 3 },
-      { c: "Violeta", s: 3 }
+      { c: "Gris", s: 2 },
+      { c: "Violeta", s: 1 }
     ]
   },
   {
@@ -234,7 +255,7 @@ const productos = [
     colores: [
       { c: "Rosa", s: 1 },
       { c: "Lila", s: 3 },
-      { c: "Beige", s: 1 },
+      { c: "Beige", s: 2 },
       { c: "Blanca", s: 2 }
     ]
   },
@@ -294,10 +315,10 @@ const productos = [
   },
   {
     id: "less-de-algodon-con-puntilla-regulables",
-    sku: "Less de Algodon con Puntilla Regulables",
+    sku: "Regulable de Algodon con Puntilla Regulables",
     cat: "bombachas",
     subcat: "regulable",
-    name: "Less de Algodón con Puntilla Regulables",
+    name: "Regulable de Algodón con Puntilla",
     img: ["images/less-algodon-puntilla1.jpeg", "images/less-algodon-puntilla2.jpeg"],
     tipo: "multi",
     talle: "Único",
@@ -380,9 +401,9 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Gris", s: 2 },
+      { c: "Gris", s: 3 },
       { c: "Rosa", s: 3 },
-      { c: "Violeta", s: 2 }
+      { c: "Violeta", s: 3 }
     ]
   },
   {
@@ -420,11 +441,11 @@ const productos = [
       { qty: 3, px: 10000 }
     ],
     colores: [
-      { c: "Negra", s: 7 },
+      { c: "Negra", s: 6 },
       { c: "Gris", s: 2 },
-      { c: "Crema", s: 5 },
+      { c: "Crema", s: 4 },
       { c: "Blanca", s: 5 },
-      { c: "Roja", s: 3 }
+      { c: "Roja", s: 1 }
     ]
   },
   {
@@ -526,7 +547,7 @@ const productos = [
     ],
     colores: [
       { c: "Blanca", s: 1 },
-      { c: "Beige", s: 1 }
+      { c: "Crema", s: 1 }
     ]
   },
   {
@@ -545,8 +566,7 @@ const productos = [
       { qty: 3, px: 7000 }
     ],
     colores: [
-      { c: "Blanca", s: 2 },
-      { c: "Rosa", s: 1 }
+      { c: "Blanca", s: 2 }
     ]
   },
   {
@@ -601,7 +621,7 @@ const productos = [
       { id: "ck_s", l: "Talle S", s: 4, px: 5000 },
       { id: "ck_m", l: "Talle M", s: 4, px: 9500 },
       { id: "ck_l", l: "Talle L", s: 8, px: 9500 },
-      { id: "ck_xl", l: "Talle XL", s: 8, px: 9500 }
+      { id: "ck_xl", l: "Talle XL", s: 12, px: 9500 } // Revisar precio del último XL (figuraba $5,000)
     ]
   },
   {
@@ -632,11 +652,47 @@ const productos = [
     tipo: "multi",
     talle: "Único",
     precios: [
-      { qty: 1, px: 3500 }, // Revisar precio (estaba vacío en la planilla)
+      { qty: 1, px: 3500 },
       { qty: 2, px: 6000 }
     ],
     colores: [
       { c: "Crema", s: 1 }
+    ]
+  },
+  {
+    id: "colaless-algodon-encaje-rosas",
+    sku: "Colaless de algodon con encaje rosas",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Colaless de Algodón con Encaje Rosas",
+    img: ["images/colaless-encaje-rosas1.jpeg", "images/colaless-encaje-rosas2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Rosa", s: 7 }
+    ]
+  },
+  {
+    id: "less-encaje-abertura-rosa",
+    sku: "Less de Encaje con abertura rosa",
+    cat: "bombachas",
+    subcat: "colaless",
+    name: "Less de Encaje con Abertura Rosa",
+    img: ["images/less-abertura-rosa1.jpeg", "images/less-abertura-rosa2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3000 },
+      { qty: 2, px: 5500 },
+      { qty: 3, px: 7000 }
+    ],
+    colores: [
+      { c: "Rosa", s: 7 }
     ]
   },
 
@@ -660,24 +716,6 @@ const productos = [
     ]
   },
   {
-    id: "less-hilo-con-mono",
-    sku: "Less de Hilo con Moño",
-    cat: "bombachas",
-    subcat: "hilo",
-    name: "Less de Hilo con Moño",
-    img: ["images/lesshilomoño1.jpeg", "images/lesshilomoño2.jpeg"],
-    desc: "Less de hilo con detalle de moño. Talle 36-44",
-    tipo: "multi",
-    talle: "Único",
-    precios: [
-      { qty: 1, px: 3500 },
-      { qty: 2, px: 6000 }
-    ],
-    colores: [
-      { c: "Blanca", s: 1 }
-    ]
-  },
-  {
     id: "less-hilo-microtul",
     sku: "Less de Hilo Microtul",
     cat: "bombachas",
@@ -691,9 +729,7 @@ const productos = [
       { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "Blanca", s: 1 },
-      { c: "Negra", s: 2 },
-      { c: "Roja", s: 1 }
+      { c: "Negra", s: 1 }
     ]
   },
   {
@@ -710,10 +746,28 @@ const productos = [
       { qty: 2, px: 6000 }
     ],
     colores: [
-      { c: "Rojo", s: 3 },
+      { c: "Rojo", s: 2 },
       { c: "Lila", s: 1 },
-      { c: "Negra", s: 1 },
-      { c: "Rosa", s: 3 }
+      { c: "Rosa", s: 2 }
+    ]
+  },
+  {
+    id: "less-hilo-microtul-puntilla",
+    sku: "Less de Hilo Microtul con puntilla",
+    cat: "bombachas",
+    subcat: "hilo",
+    name: "Less de Hilo Microtul con Puntilla",
+    img: ["images/less-hilo-puntilla1.jpeg", "images/less-hilo-puntilla2.jpeg"], // Ajustar nombres de fotos
+    tipo: "multi",
+    talle: "Único",
+    precios: [
+      { qty: 1, px: 3500 },
+      { qty: 2, px: 6000 }
+    ],
+    colores: [
+      { c: "Bordo", s: 2 },
+      { c: "Negra", s: 2 },
+      { c: "Roja", s: 4 }
     ]
   },
   
