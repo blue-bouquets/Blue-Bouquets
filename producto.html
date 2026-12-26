@@ -121,12 +121,29 @@ label { font-size: 0.8rem; font-weight: 600; color: var(--azul-noche); display: 
 <script src="productos-data.js"></script>
 
 <script>
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzs0UIFVlFkUCoxN3cZhTlf-17Uwoqt4PXeE7yXGUkJny97qpNfmtriKrKO-GrYbN97XQ/exec";
+
 const params = new URLSearchParams(window.location.search);
 const productId = params.get('id');
-const p = productos.find(x => x.id === productId);
+let p = productos.find(x => x.id === productId);
 
 let carrito = JSON.parse(localStorage.getItem('bb_cart')) || [];
 let sel = {};
+
+async function cargarProductosDesdeSheet() {
+  try {
+    const res = await fetch(SHEET_API_URL);
+    if (!res.ok) throw new Error("Error de conexión con la planilla");
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      productos.length = 0;
+      productos.push(...data);
+      p = productos.find(x => x.id === productId);
+    }
+  } catch (err) {
+    console.warn("Usando respaldo local (productos-data.js):", err);
+  }
+}
 
 function cambiarImagen(src) {
   const box = document.getElementById('mainImgBox');
@@ -179,7 +196,6 @@ function renderPaginaDetalle() {
       <button class="add-btn" id="btnAction" onclick="addMulti()" disabled>${tieneStockGlobal?'Selecciona cantidad':'Sin Stock'}</button>`;
   }
 
-  // Se añade la visualización de la subcategoría si el producto la contiene
   const catText = p.subcat ? `${p.cat || 'Lencería'} ✦ ${p.subcat}` : (p.cat || 'Lencería');
 
   document.getElementById('infoSection').innerHTML = `
@@ -264,7 +280,9 @@ function addMulti() {
     carrito.push({
       id: p.id,
       tipo: 'multi_item',
-      ofertaGrupo: p.cat,
+      ofertaGrupo: p.precios[0].px,
+      promoNombre: p.name,
+      cat: p.cat,
       subcat: p.subcat||'',
       name: p.name,
       det: `1x (${p.talle}) - Color: ${sel.cols[i]}`,
@@ -292,10 +310,10 @@ function calcularEstructuraCarrito() {
     }
   });
 
-  Object.keys(itemsMulti).forEach(grupo => {
-    const list = itemsMulti[grupo];
+  Object.keys(itemsMulti).forEach(precioGrupo => {
+    const list = itemsMulti[precioGrupo];
     const cant = list.length;
-    const prodBase = productos.find(x => x.cat === grupo && x.tipo === 'multi');
+    const prodBase = productos.find(x => x.precios && x.precios[0] && x.precios[0].px === parseInt(precioGrupo));
     
     if (prodBase && prodBase.precios) {
       const reglas = [...prodBase.precios].sort((a,b) => b.qty - a.qty);
@@ -352,9 +370,9 @@ function finalizarPedido() {
     });
   }
 
-  Object.keys(itemsMulti).forEach(grupo => {
-    const list = itemsMulti[grupo];
-    msg += `📦 *PROMO COMBINABLE (${grupo.toUpperCase()})*:\n`;
+  Object.keys(itemsMulti).forEach(precioGrupo => {
+    const list = itemsMulti[precioGrupo];
+    msg += `📦 *PROMO COMBINABLE*:\n`;
     list.forEach(i => {
       msg += `  • ${i.name} — ${i.det}\n`;
     });
@@ -380,8 +398,13 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-renderPaginaDetalle();
-upCart();
+async function init() {
+  await cargarProductosDesdeSheet();
+  renderPaginaDetalle();
+  upCart();
+}
+
+init();
 </script>
 </body>
 </html>
