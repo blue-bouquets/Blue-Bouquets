@@ -374,13 +374,18 @@ function normalizarPromosProductos(lista) {
 async function cargarProductosDesdeSheet() {
   normalizarPromosProductos(productos);
   try {
-    const res = await fetch(SHEET_API_URL);
+    const res = await fetch(SHEET_API_URL, { redirect: 'follow' });
     if (!res.ok) throw new Error("Error de conexión con la planilla");
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
       productos.length = 0;
       productos.push(...data);
       normalizarPromosProductos(productos);
+      // Si el usuario ya entró a una categoría mientras cargaba, refrescar la vista
+      if (categoriaActual) {
+        generarSubcategorias();
+        aplicarFiltros();
+      }
     }
   } catch (err) {
     console.warn("Usando respaldo local (productos-data.js):", err);
@@ -415,9 +420,6 @@ function aplicarCupon() {
   upCart();
 }
 
-// -------------------------------------------------------------
-// REORDENAMIENTO CON MEMORIA Y SIN STOCK AL FINAL
-// -------------------------------------------------------------
 function tieneStockElProducto(p) {
   if (p.s !== undefined) return p.s > 0;
   if (p.var && p.var.length > 0) return p.var.some(v => v.s > 0);
@@ -468,4 +470,467 @@ function capitalizarTexto(str) {
 function renderImg(p) {
   const imgSrc = Array.isArray(p.img) ? p.img[0] : p.img;
   if (imgSrc && imgSrc.includes('.')) {
-    return `<img src="${imgSrc}" alt="${
+    return `<img src="${imgSrc}" alt="${p.name}">`;
+  }
+  return imgSrc || '👙';
+}
+
+function seleccionarCategoria(cat, esRestauración = false) {
+  categoriaActual = cat;
+  subcategoriaActual = 'todas';
+  sessionStorage.setItem('bb_cat_activa', cat);
+
+  document.getElementById('categoryGrid').style.display = 'none';
+  document.getElementById('catalog').style.display = 'grid';
+  document.getElementById('btnBack').style.display = 'inline-flex';
+  
+  const sizeWrapper = document.getElementById('sizeFilterWrapper');
+  if (cat === 'todos' || cat === 'conjuntos') {
+    sizeWrapper.style.display = 'flex';
+  } else {
+    sizeWrapper.style.display = 'none';
+  }
+
+  generarSubcategorias();
+  aplicarFiltros();
+
+  if (esRestauración) {
+    const scrollPos = sessionStorage.getItem('bb_scroll_pos');
+    if (scrollPos) {
+      setTimeout(() => window.scrollTo(0, parseInt(scrollPos)), 100);
+    }
+  }
+}
+
+function volverAtras() {
+  categoriaActual = null;
+  subcategoriaActual = 'todas';
+  sessionStorage.removeItem('bb_cat_activa');
+  sessionStorage.removeItem('bb_scroll_pos');
+
+  document.getElementById('categoryGrid').style.display = 'grid';
+  document.getElementById('catalog').style.display = 'none';
+  document.getElementById('subfiltersGrid').style.display = 'none';
+  document.getElementById('btnBack').style.display = 'none';
+  document.getElementById('sizeFilterWrapper').style.display = 'none';
+  document.getElementById('sizeFilter').value = 'todos';
+  window.scrollTo(0, 0);
+}
+
+function generarSubcategorias() {
+  const container = document.getElementById('subfiltersGrid');
+  if (categoriaActual === 'todos') {
+    container.style.display = 'none';
+    return;
+  }
+
+  let subcats = [];
+  if (categoriaActual === 'bombachas') {
+    subcats = ['colaless', 'regulable', 'vedetina', 'culotte', 'universal', 'hilo'];
+  } else {
+    const prodsCat = productos.filter(p => p.cat === categoriaActual);
+    subcats = [...new Set(prodsCat.map(p => p.subcat).filter(Boolean))];
+  }
+
+  if (subcats.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+
+  let html = `<div class="subcard active" onclick="filtrarSub('todas', this)">Todas</div>`;
+  subcats.forEach(sc => {
+    html += `<div class="subcard" onclick="filtrarSub('${sc}', this)">${capitalizarTexto(sc)}</div>`;
+  });
+
+  container.innerHTML = html;
+  container.style.display = 'flex';
+}
+
+function filtrarSub(subcat, el) {
+  subcategoriaActual = subcat;
+  document.querySelectorAll('.subcard').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  aplicarFiltros();
+}
+
+function aplicarFiltros() {
+  const talle = document.getElementById('sizeFilter').value;
+  const listaOrdenada = obtenerProductosOrdenados();
+
+  let lista = categoriaActual === 'todos' ? listaOrdenada : listaOrdenada.filter(p => p.cat === categoriaActual);
+
+  if (subcategoriaActual !== 'todas') {
+    lista = lista.filter(p => p.subcat === subcategoriaActual);
+  }
+
+  if (talle !== 'todos') {
+    lista = lista.filter(p => {
+      if (p.cat !== 'conjuntos') return true;
+      return p.var.some(v => {
+        if (talle === '4') return v.l.includes('Talle 4');
+        return (v.l.includes(`T.${talle} `) || v.l.includes(`T.${talle}·`));
+      });
+    });
+  }
+
+  renderCatalog(lista);
+}
+
+function renderCatalog(lista) {
+  if (lista.length === 0) {
+    document.getElementById('catalog').innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-light); padding:40px 0;">No se encontraron productos en esta categoría.</div>`;
+    return;
+  }
+  const html = lista.map(p => {
+    if(p.tipo === 'simple') return cardSimple(p);
+    if(p.tipo === 'var') return cardVar(p);
+    if(p.tipo === 'multi') return cardMulti(p);
+  }).join('');
+  document.getElementById('catalog').innerHTML = html;
+}
+
+function cardSimple(p) {
+  const tieneStock = tieneStockElProducto(p);
+  const catText = p.subcat ? `${capitalizarTexto(p.cat)} ✦ ${capitalizarTexto(p.subcat)}` : p.cat.toUpperCase();
+  return `<div class="product-card" style="${!tieneStock ? 'opacity:0.75;' : ''}">
+    <a class="card-link" href="producto.html?id=${p.id}">
+      <div class="card-img">${renderImg(p)}${!tieneStock ? '<div class="stock-badge">SIN STOCK</div>' : ''}</div>
+    </a>
+    <div class="card-body">
+      <div class="card-category">${catText}</div>
+      <a class="card-link" href="producto.html?id=${p.id}"><div class="card-name">${p.name}</div></a>
+      <div class="card-price">$${p.px.toLocaleString('es-AR')}</div>
+      <button class="add-btn" onclick="addSimple('${p.id}')" ${tieneStock?'':'disabled'}>${tieneStock?'+ Agregar':'Sin Stock'}</button>
+    </div>
+  </div>`;
+}
+
+function cardVar(p) {
+  const talleFiltrado = document.getElementById('sizeFilter').value;
+  const precioRender = p.px ? p.px.toLocaleString('es-AR') : (p.var[0] && p.var[0].px ? p.var[0].px.toLocaleString('es-AR') : 'Consultar');
+  const tieneStockGlobal = tieneStockElProducto(p);
+  const catText = p.subcat ? `${capitalizarTexto(p.cat)} ✦ ${capitalizarTexto(p.subcat)}` : p.cat.toUpperCase();
+
+  const vars = p.var.map(v => {
+    if (p.cat === 'conjuntos' && talleFiltrado !== 'todos') {
+      if (talleFiltrado === '4' && !v.l.includes('Talle 4')) return '';
+      if (talleFiltrado !== '4' && !v.l.includes(`T.${talleFiltrado} `) && !v.l.includes(`T.${talleFiltrado}·`)) return '';
+    }
+    return `<button class="variant-btn" onclick="selVar('${p.id}','${v.id}',this)" ${v.s?'':'disabled'}>${v.l || 'Surtido'}</button>`;
+  }).join('');
+
+  return `<div class="product-card" style="${!tieneStockGlobal ? 'opacity:0.75;' : ''}">
+    <a class="card-link" href="producto.html?id=${p.id}">
+      <div class="card-img">${renderImg(p)}${!tieneStockGlobal ? '<div class="stock-badge">SIN STOCK</div>' : ''}</div>
+    </a>
+    <div class="card-body">
+      <div class="card-category">${catText}</div>
+      <a class="card-link" href="producto.html?id=${p.id}"><div class="card-name">${p.name}</div></a>
+      <div class="card-price">$${precioRender}</div>
+      <label>Talle y color</label>
+      <div class="variant-grid">${vars}</div>
+      <button class="add-btn" id="btn${p.id}" onclick="addVar('${p.id}')" disabled>${tieneStockGlobal?'Selecciona':'Sin Stock'}</button>
+    </div>
+  </div>`;
+}
+
+function cardMulti(p) {
+  const tieneStockGlobal = tieneStockElProducto(p);
+  const qtys = p.precios.map(pr => `<button class="variant-btn" onclick="selQty('${p.id}',${pr.qty},this)" ${tieneStockGlobal?'':'disabled'}>${pr.qty} x $${pr.px.toLocaleString('es-AR')}</button>`).join('');
+  const catText = p.subcat ? `${capitalizarTexto(p.cat)} ✦ ${capitalizarTexto(p.subcat)}` : (p.talle || 'ÚNICO');
+
+  return `<div class="product-card" style="${!tieneStockGlobal ? 'opacity:0.75;' : ''}">
+    <a class="card-link" href="producto.html?id=${p.id}">
+      <div class="card-img">${renderImg(p)}${!tieneStockGlobal ? '<div class="stock-badge">SIN STOCK</div>' : ''}</div>
+    </a>
+    <div class="card-body">
+      <div class="card-category">${catText}</div>
+      <a class="card-link" href="producto.html?id=${p.id}"><div class="card-name">${p.name}</div></a>
+      <div class="card-price">$${p.precios[0].px.toLocaleString('es-AR')} c/u</div>
+      <label style="color:var(--text-light); font-weight:normal;">Promoción combinable</label>
+      <div class="variant-grid">${qtys}</div>
+      <div id="cols${p.id}" style="display:none; margin-top:8px;"><label>Elegí Color</label><div id="colslist${p.id}"></div></div>
+      <button class="add-btn" id="btn${p.id}" onclick="addMulti('${p.id}')" disabled>${tieneStockGlobal?'Selecciona':'Sin Stock'}</button>
+    </div>
+  </div>`;
+}
+
+function selVar(pid, vid, btn) {
+  btn.parentElement.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  sel[pid] = { var: vid };
+  const b = document.getElementById(`btn${pid}`);
+  b.disabled = false;
+  b.textContent = "+ Agregar";
+}
+
+function selQty(pid, qty, btn) {
+  if (btn.classList.contains('selected')) {
+    btn.classList.remove('selected');
+    delete sel[pid];
+    document.getElementById(`cols${pid}`).style.display = 'none';
+    const b = document.getElementById(`btn${pid}`);
+    b.disabled = true;
+    b.textContent = 'Selecciona';
+    return;
+  }
+  btn.parentElement.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  sel[pid] = { qty, cols: {} };
+  document.getElementById(`cols${pid}`).style.display = 'block';
+  
+  let html = '';
+  const p = productos.find(x => x.id === pid);
+  for(let i=1; i<=qty; i++) {
+    html += `<div class="unit-color-selector"><span class="unit-label">U${i}</span><div class="unit-color-grid">`;
+    p.colores.forEach(c => {
+      html += `<button class="unit-color-btn" onclick="selCol('${pid}',${i},'${c.c}',this)" ${c.s?'':'disabled'}>${c.c}</button>`;
+    });
+    html += '</div></div>';
+  }
+  document.getElementById(`colslist${pid}`).innerHTML = html;
+  upQty(pid);
+}
+
+function selCol(pid, u, col, btn) {
+  btn.parentElement.querySelectorAll('.unit-color-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  sel[pid].cols[u] = col;
+  upQty(pid);
+}
+
+function upQty(pid) {
+  const s = sel[pid];
+  const btn = document.getElementById(`btn${pid}`);
+  const p = productos.find(x => x.id === pid);
+  if(!s || !s.qty || Object.keys(s.cols).length !== s.qty) {
+    btn.disabled = true;
+    btn.textContent = 'Elige colores';
+    return;
+  }
+  const px = p.precios.find(x => x.qty === s.qty).px;
+  btn.disabled = false;
+  btn.textContent = `+ Agregar $${px.toLocaleString('es-AR')}`;
+}
+
+function addSimple(pid) {
+  const p = productos.find(x => x.id === pid);
+  carrito.push({ id: p.id, tipo: p.tipo, name: p.name, det: 'x1', px: p.px });
+  upCart();
+  toast(`✓ ${p.name}`);
+}
+
+function addVar(pid) {
+  const p = productos.find(x => x.id === pid);
+  const v = sel[pid];
+  if(!v || !v.var) return;
+  const variant = p.var.find(x => x.id === v.var);
+  carrito.push({ id: p.id, tipo: p.tipo, name: p.name, det: variant.l || 'Surtido', px: p.px || variant.px || 0 });
+  upCart();
+  toast(`✓ ${p.name}`);
+}
+
+function addMulti(pid) {
+  const p = productos.find(x => x.id === pid);
+  const s = sel[pid];
+  if(!s || !s.qty) return;
+  
+  for(let i=1; i<=s.qty; i++) {
+    carrito.push({
+      id: p.id,
+      tipo: 'multi_item',
+      ofertaGrupo: p.precios[0].px,
+      promoNombre: p.name,
+      det: `Color: ${s.cols[i]}`,
+      pxBase: p.precios[0].px
+    });
+  }
+  upCart();
+  toast(`✓ Combo agregado`);
+}
+
+function calcularEstructuraCarrito() {
+  let total = 0;
+  let itemsNormales = [];
+  let itemsMulti = {};
+
+  carrito.forEach(item => {
+    if (item.tipo === 'multi_item') {
+      if (!itemsMulti[item.ofertaGrupo]) itemsMulti[item.ofertaGrupo] = [];
+      itemsMulti[item.ofertaGrupo].push(item);
+    } else {
+      itemsNormales.push(item);
+      total += item.px;
+    }
+  });
+
+  Object.keys(itemsMulti).forEach(precioGrupo => {
+    const list = itemsMulti[precioGrupo];
+    const cant = list.length;
+    const prodBase = productos.find(x => x.precios && x.precios[0] && x.precios[0].px === parseInt(precioGrupo));
+    
+    if (prodBase && prodBase.precios) {
+      const reglas = [...prodBase.precios].sort((a,b) => b.qty - a.qty);
+      let resto = cant;
+      let costoGrupo = 0;
+
+      while (resto > 0) {
+        const regla = reglas.find(r => resto >= r.qty);
+        if (regla) {
+          costoGrupo += regla.px;
+          resto -= regla.qty;
+        } else {
+          costoGrupo += resto * list[0].pxBase;
+          resto = 0;
+        }
+      }
+      total += costoGrupo;
+    } else {
+      list.forEach(i => total += i.pxBase);
+    }
+  });
+
+  return { total, itemsMulti, itemsNormales };
+}
+
+function upCart() {
+  localStorage.setItem('bb_cart', JSON.stringify(carrito));
+  document.getElementById('cartCount').textContent = carrito.length;
+  
+  let { total } = calcularEstructuraCarrito();
+  let totalFinal = total;
+  let descTexto = '';
+
+  if (cuponAplicado) {
+    const montoDescuento = total * cuponAplicado.desc;
+    totalFinal = total - montoDescuento;
+    descTexto = `¡Descuento ${cuponAplicado.codigo} (${cuponAplicado.desc * 100}%) aplicado! (-$${montoDescuento.toLocaleString('es-AR')})`;
+    document.getElementById('discountLabel').style.display = 'block';
+    document.getElementById('discountLabel').textContent = descTexto;
+  } else {
+    document.getElementById('discountLabel').style.display = 'none';
+  }
+
+  let html = carrito.length === 0 ? '<div style="text-align:center; padding:30px 0; color:#706051;">Tu carrito está vacío 🛍️</div>' : carrito.map((item, i) => {
+    const pstr = item.tipo === 'multi_item' ? `$${item.pxBase.toLocaleString('es-AR')}` : `$${item.px.toLocaleString('es-AR')}`;
+    return `<div class="cart-item-row">
+      <div class="cart-item-details">
+        <h4>${item.name}</h4>
+        <p>${item.det}</p>
+      </div>
+      <div class="cart-item-right">
+        <span class="cart-item-price">${pstr}</span>
+        <button class="btn-delete-item" onclick="carrito.splice(${i},1);upCart()">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('cartItems').innerHTML = html;
+  document.getElementById('cartTotal').textContent = `$${Math.round(totalFinal).toLocaleString('es-AR')}`;
+  document.getElementById('waBtn').disabled = carrito.length === 0;
+}
+
+function guardarOpcionEnvio() {
+  const tipo = document.getElementById('envioTipo').value;
+  const dir = document.getElementById('envioDireccion').value;
+  sessionStorage.setItem('bb_envio_tipo', tipo);
+  sessionStorage.setItem('bb_envio_dir', dir);
+}
+
+function actualizarOpcionEnvio() {
+  guardarOpcionEnvio();
+}
+
+function cargarOpcionesEnvio() {
+  const tipo = sessionStorage.getItem('bb_envio_tipo');
+  const dir = sessionStorage.getItem('bb_envio_dir');
+  if (tipo) document.getElementById('envioTipo').value = tipo;
+  if (dir) document.getElementById('envioDireccion').value = dir;
+
+  if (cuponAplicado) {
+    document.getElementById('couponInput').value = cuponAplicado.codigo;
+    document.getElementById('couponMsg').style.color = '#16a34a';
+    document.getElementById('couponMsg').textContent = `✓ ¡Cupón ${cuponAplicado.codigo} activo!`;
+  }
+}
+
+function finalizarPedido() {
+  if(carrito.length === 0) return;
+  const { total, itemsNormales, itemsMulti } = calcularEstructuraCarrito();
+  
+  let totalFinal = total;
+  if (cuponAplicado) {
+    totalFinal = total - (total * cuponAplicado.desc);
+  }
+
+  const tipoEnvio = document.getElementById('envioTipo').value;
+  const dirEnvio = document.getElementById('envioDireccion').value;
+  
+  let msg = '✨ *NUEVO PEDIDO - BLUE BOUQUETS* ✨\n\n';
+  msg += 'Hola! Quiero encargar las siguientes prendas:\n';
+  msg += '────────────────────\n';
+
+  if (itemsNormales.length > 0) {
+    itemsNormales.forEach(i => {
+      msg += `🛍️ *${i.name}*\n  └ ${i.det} → $${i.px.toLocaleString('es-AR')}\n\n`;
+    });
+  }
+
+  Object.keys(itemsMulti).forEach(precioGrupo => {
+    const list = itemsMulti[precioGrupo];
+    msg += `📦 *PROMO COMBINABLE*:\n`;
+    list.forEach(i => {
+      msg += `  • ${i.promoNombre} — ${i.det}\n`;
+    });
+    msg += `\n`;
+  });
+
+  msg += '────────────────────\n';
+  msg += `📍 *Entrega:* ${tipoEnvio}\n`;
+  if (dirEnvio.trim()) {
+    msg += `🏠 *Barrio / Dirección:* ${dirEnvio}\n`;
+  }
+  if (cuponAplicado) {
+    msg += `🎟️ *Cupón aplicado:* ${cuponAplicado.codigo} (${cuponAplicado.desc * 100}% OFF)\n`;
+  }
+  msg += `💰 *TOTAL ESTIMADO:* $${Math.round(totalFinal).toLocaleString('es-AR')}\n\n`;
+  msg += '¿Me confirmás stock y disponibilidad para coordinar? ¡Muchas gracias! 💙';
+
+  window.open(`https://wa.me/5492944589885?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function cerrarSiClickAfuera(e) {
+  if (e.target.id === 'cartOverlay') {
+    toggleCart();
+  }
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function init() {
+  normalizarPromosProductos(productos);
+  upCart();
+  cargarOpcionesEnvio();
+
+  const catGuardada = sessionStorage.getItem('bb_cat_activa');
+  if (catGuardada) {
+    seleccionarCategoria(catGuardada, true);
+  }
+
+  // Carga el stock en segundo plano SIN bloquear los botones de categorías
+  cargarProductosDesdeSheet();
+}
+
+init();
+</script>
+</body>
+</html>
